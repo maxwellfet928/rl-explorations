@@ -1,0 +1,11 @@
+[project]
+name = "rl-sandbox"
+version = "0.1.0"
+description = "Exploration repository for reinforcement learning with AI agents"
+dependencies = [
+    "torch",
+    "gymnasium",
+    "ipykernel",
+    "openpipe-art",
+]
+requires-python = ">=3.12"
