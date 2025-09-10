@@ -7,5 +7,6 @@ dependencies = [
     "gymnasium",
     "ipykernel",
     "openpipe-art",
+    "matplotlib",
 ]
 requires-python = ">=3.12"
