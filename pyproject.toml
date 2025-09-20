@@ -8,5 +8,6 @@ dependencies = [
     "ipykernel",
     "openpipe-art",
     "matplotlib",
+    "jupyter",
 ]
 requires-python = ">=3.12"
