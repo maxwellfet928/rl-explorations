@@ -1,10 +1,6 @@
-# RL Sandbox
+# RL-explorations
 
-Exploration repository for reinforcement learning with AI agents using [ART (Agent Reinforcement Trainer)](https://art.openpipe.ai/).
-
-## About ART
-
-ART is an open-source framework for improving large language model (LLM) performance through reinforcement learning. It enables AI agents to improve performance and reliability through experience using techniques like GRPO (Group Relative Policy Optimization).
+This repository contains a few notebooks that build understanding from foundational concepts to RL algorithms used in LLM training. The progression follows the typical LLM training pipeline, from pretraining basics through reinforcement fine-tuning techniques.
 
 ## Setup
 
@@ -20,30 +16,77 @@ source .venv/bin/activate  # On macOS/Linux
 .venv\Scripts\activate     # On Windows
 ```
 
-### Install Dependencies
+## Notebooks
 
-```bash
-uv sync
-```
+### 0. Fundamentals ([`notebooks/0_fundementals.ipynb`](notebooks/0_fundementals.ipynb))
 
-## Project Structure
+Covers the core PyTorch and ML concepts needed for understanding LLM training:
 
-- `/art/` - Notebooks and experiments with ART framework
+- **LLM Training Stages**: Pretraining, mid-training, SFT, preference fine-tuning, and reinforcement fine-tuning
+- **Neural Network Basics**: Linear layers, matrix multiplication, ReLU activation
+- **LLM Outputs**: Logits, softmax, probability distributions, and token sampling
+- **Loss Functions**: Negative log likelihood (NLL) and cross-entropy loss
+- **Optimization**: Stochastic gradient descent (SGD) and Adam optimizer
+- **Training Loop**: Forward pass, backward pass, and weight updates
 
-## Getting Started
+Key concepts demonstrated with working PyTorch code and visualizations.
 
-1. Follow the setup instructions above
-2. Explore the notebooks in the `/art/` folder
-3. Check out the [ART documentation](https://art.openpipe.ai/getting-started/about) for more details
+### 1. Policy Gradient / REINFORCE ([`notebooks/1_policy_gradient.ipynb`](notebooks/1_policy_gradient.ipynb))
 
-## Useful References
+Introduction to policy gradient methods using the REINFORCE algorithm:
 
-https://lilianweng.github.io/posts/2025-05-01-thinking/
-https://github.com/open-thought/tiny-grpo/blob/main/train.py
-https://github.com/ChenmienTan/RL2
-https://yugeten.github.io/posts/2025/01/ppogrpo/
-https://kalomaze.bearblog.dev/grpo-judge-experiments-findings-and-empirical-observations/
-https://superb-makemake-3a4.notion.site/group-relative-policy-optimization-GRPO-18c41736f0fd806eb39dc35031758885
-https://x.com/cognition/status/1919835720493236295
-https://tokens-for-thoughts.notion.site/post-training-101
-http://incompleteideas.net/book/RLbook2020.pdf
+- **Policy Gradients**: How to train models without per-step labels
+- **REINFORCE Algorithm**: Using episode rewards to reinforce successful action sequences
+- **Loss Function**: `-log_prob(action) * normalized_reward`
+- **Practical Example**: Training an agent to balance CartPole
+- **Loss Interpretation**: Why higher rewards lead to larger policy losses (and why that's correct)
+- **Gradient Mechanics**: How reward scales gradient magnitude for stronger reinforcement
+
+Includes complete implementation with CartPole environment and training visualizations.
+
+### 2. GRPO ([`notebooks/2_grpo.ipynb`](notebooks/2_grpo.ipynb))
+
+Deep dive into Group Relative Policy Optimization, a modern alternative to PPO:
+
+- **Group-Based Learning**: Collecting multiple trajectories before policy updates
+- **Relative Advantages**: Comparing performance within groups rather than absolute rewards
+- **Stability Features**: Importance sampling with clipping to prevent large policy changes
+- **Key Innovation**: `advantage = (reward - mean) / std` computed per-group
+- **Efficiency**: Multiple policy updates per trajectory group (N updates on G trajectories)
+- **Comparison**: REINFORCE, PPO, and GRPO trade-offs (bias vs variance)
+
+Includes detailed step-by-step implementation with CartPole and comparison to REINFORCE.
+
+**Further Reading**:
+- Long-Horizon Agent Rollouts (arxiv:2509.06283) - autonomous research agents
+- Cursor Tab RL - online policy gradients for code completion
+- Kimi-Researcher - REINFORCE for multi-step research tasks
+
+### 3. ART Framework ([`notebooks/3_art.ipynb`](notebooks/3_art.ipynb))
+
+Practical application using OpenPipe's ART (Agent Reinforcement Trainer) framework:
+
+- **ART Overview**: Open-source framework for RL fine-tuning of LLMs
+- **Backend Architecture**: LocalBackend, ServerlessBackend, and SkyPilotBackend
+- **Training Loop**: Alternating inference (rollouts) and training (GRPO updates)
+- **Practical Example**: Training a model to play tic-tac-toe
+- **Reward Design**: Win (+1.0), draw (+0.5), loss (0.0), invalid move (-1.0)
+- **Rollouts**: Collecting game trajectories for training
+- **Integration**: Works with Weights & Biases and Langfuse for monitoring
+
+Includes complete working example training Qwen2.5-3B-Instruct to play tic-tac-toe.
+
+## Key Takeaways
+
+- **Supervised vs RL**: Labels vs rewards, immediate feedback vs sparse signals
+- **Policy Gradients**: REINFORCE, PPO, and GRPO form a spectrum of bias-variance trade-offs
+- **Practical RL**: Modern LLM training uses GRPO for efficiency (no separate value network)
+- **Real-World Applications**: From code completion to research agents, policy gradients power many production LLM systems
+
+## References
+
+- [Sutton & Barto - Reinforcement Learning: An Introduction](http://incompleteideas.net/book/RLbook2020.pdf)
+- [DeepSeek Math - GRPO Paper](https://arxiv.org/pdf/2402.03300)
+- [Yuge Shi - PPO vs GRPO](https://yugeten.github.io/posts/2025/01/ppogrpo/)
+- [Daniel Han - LLM Training Stages](https://youtu.be/OkEGJ5G3foU?si=pJrz4IDDj7FRzTXj&t=905)
+- [ART Documentation](https://art.openpipe.ai/getting-started/about)
